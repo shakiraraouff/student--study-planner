@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Study Planner</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1edff;
+  margin: 0;
+  padding: 20px;
+  color: #292044;
+}
+
+.container {
+  max-width: 500px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #ccc;
+}
+
+h1 {
+  text-align: center;
+  color: #7355c5;
+}
+
+p {
+  text-align: center;
+  color: #777;
+}
+
+input {
+  padding: 12px;
+  width: 60%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #7355c5;
+  color: white;
+}
+
+li {
+  background: #f1edff;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.done {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.delete {
+  background: #e45c75;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>📚 Study Planner</h1>
+<p>Plan your day. Achieve your goals!</p>
+
+<h3>Add Your Study Task</h3>
+
+<input type="text" id="taskInput" placeholder="Enter your task">
+
+<button onclick="addTask()">Add</button>
+
+<h3>My Daily Tasks</h3>
+
+<ul id="taskList"></ul>
+
+</div>
+
+<script>
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let task = input.value.trim();
+
+  if (task === "") {
+    alert("Please enter a task!");
+    return;
+  }
+
+  let li = document.createElement("li");
+  let span = document.createElement("span");
+
+  span.textContent = task;
+
+  span.onclick = function() {
+    span.classList.toggle("done");
+  };
+
+  let btn = document.createElement("button");
+  btn.textContent = "Delete";
+  btn.className = "delete";
+
+  btn.onclick = function() {
+    li.remove();
+  };
+
+  li.appendChild(span);
+  li.appendChild(btn);
+
+  document.getElementById("taskList").appendChild(li);
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
+
+HTML
